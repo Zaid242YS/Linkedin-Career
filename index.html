@@ -1,0 +1,1304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional LinkedIn Career Development & Job Search Planner</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --linkedin-blue: #0A66C2; --dark-blue: #004182; --success-green: #057642;
+            --warning-orange: #F5A623; --error-red: #CC1016; --gray-100: #F3F2EF; --gray-200: #E9E5DF;
+            --gray-300: #D0CEC7; --gray-700: #666666; --gray-900: #000000; --white: #FFFFFF;
+        }
+        body { font-family: -apple-system, system-ui, 'Segoe UI', sans-serif; background: var(--gray-100); color: var(--gray-900); line-height: 1.6; }
+        body.dark-mode { --gray-100: #1B1F23; --gray-200: #2D333B; --gray-300: #444C56; --gray-700: #ADBAC7; --gray-900: #CDD9E5; --white: #22272E; }
+        .header { background: linear-gradient(135deg, var(--linkedin-blue), var(--dark-blue)); color: white; padding: 1.5rem 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .header-content { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .header h1 { font-size: 1.5rem; font-weight: 600; }
+        .header-controls { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+        .dark-mode-toggle { background: rgba(255,255,255,0.2); border: none; color: white; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; transition: background 0.3s; }
+        .dark-mode-toggle:hover { background: rgba(255,255,255,0.3); }
+        .container { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+        .nav-bar { background: var(--white); border-radius: 8px; padding: 1rem; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); overflow-x: auto; }
+        .nav-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .nav-btn { background: var(--gray-100); border: 2px solid transparent; color: var(--gray-900); padding: 0.75rem 1.25rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; font-weight: 500; transition: all 0.3s; white-space: nowrap; }
+        .nav-btn:hover { background: var(--gray-200); transform: translateY(-1px); }
+        .nav-btn.active { background: var(--linkedin-blue); color: white; border-color: var(--dark-blue); }
+        .section { display: none; background: var(--white); border-radius: 8px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 2rem; }
+        .section.active { display: block; animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .section-header { border-bottom: 3px solid var(--linkedin-blue); padding-bottom: 1rem; margin-bottom: 2rem; }
+        .section-header h2 { color: var(--linkedin-blue); font-size: 1.75rem; font-weight: 600; }
+        .section-header p { color: var(--gray-700); margin-top: 0.5rem; }
+        .grid { display: grid; gap: 1.5rem; margin-bottom: 2rem; }
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+        .card { background: var(--gray-100); border-radius: 8px; padding: 1.5rem; border: 2px solid transparent; transition: all 0.3s; }
+        .card:hover { border-color: var(--linkedin-blue); box-shadow: 0 4px 12px rgba(10, 102, 194, 0.1); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .card-title { font-size: 1.1rem; font-weight: 600; color: var(--gray-900); margin-bottom: 1rem; }
+        .badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+        .badge-high { background: var(--success-green); color: white; }
+        .badge-medium { background: var(--warning-orange); color: white; }
+        .badge-low { background: var(--gray-300); color: var(--gray-900); }
+        .badge-primary { background: var(--linkedin-blue); color: white; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--gray-900); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 2px solid var(--gray-300); border-radius: 6px; font-size: 1rem; background: var(--white); color: var(--gray-900); transition: border-color 0.3s; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--linkedin-blue); }
+        .form-group textarea { min-height: 100px; resize: vertical; }
+        .btn { padding: 0.75rem 1.5rem; border: none; border-radius: 6px; font-size: 1rem; font-weight: 500; cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.5rem; }
+        .btn-primary { background: var(--linkedin-blue); color: white; }
+        .btn-primary:hover { background: var(--dark-blue); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(10, 102, 194, 0.3); }
+        .btn-secondary { background: var(--gray-300); color: var(--gray-900); }
+        .btn-secondary:hover { background: var(--gray-700); color: white; }
+        .btn-success { background: var(--success-green); color: white; }
+        .btn-success:hover { background: #045A32; }
+        .btn-danger { background: var(--error-red); color: white; }
+        .btn-danger:hover { background: #A00C12; }
+        .btn-small { padding: 0.5rem 1rem; font-size: 0.85rem; }
+        .progress-bar-container { background: var(--gray-200); border-radius: 10px; height: 20px; overflow: hidden; margin: 1rem 0; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, var(--linkedin-blue), #378FE9); border-radius: 10px; transition: width 0.5s ease; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8rem; font-weight: 600; }
+        .score-circle { width: 120px; height: 120px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: bold; margin: 0 auto; }
+        .score-value { font-size: 2rem; line-height: 1; }
+        .score-label { font-size: 0.8rem; margin-top: 0.25rem; }
+        .stat-box { text-align: center; padding: 1.5rem; background: var(--gray-100); border-radius: 8px; border-left: 4px solid var(--linkedin-blue); }
+        .stat-value { font-size: 2.5rem; font-weight: bold; color: var(--linkedin-blue); line-height: 1; }
+        .stat-label { font-size: 0.9rem; color: var(--gray-700); margin-top: 0.5rem; }
+        .alert { padding: 1rem; border-radius: 6px; margin: 1rem 0; }
+        .alert-success { background: rgba(5, 118, 66, 0.1); border-left: 4px solid var(--success-green); color: #045A32; }
+        .alert-warning { background: rgba(245, 166, 35, 0.1); border-left: 4px solid var(--warning-orange); color: #C87D00; }
+        .alert-info { background: rgba(10, 102, 194, 0.1); border-left: 4px solid var(--linkedin-blue); color: var(--dark-blue); }
+        .alert-danger { background: rgba(204, 16, 22, 0.1); border-left: 4px solid var(--error-red); color: var(--error-red); }
+        .checklist { list-style: none; }
+        .checklist li { padding: 0.75rem; margin: 0.5rem 0; background: var(--gray-100); border-radius: 6px; display: flex; align-items: center; gap: 0.75rem; }
+        .checklist input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; }
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .export-btn { position: fixed; bottom: 2rem; right: 2rem; width: 60px; height: 60px; border-radius: 50%; background: var(--success-green); color: white; border: none; font-size: 1.5rem; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: all 0.3s; z-index: 999; }
+        .export-btn:hover { transform: scale(1.1); box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
+        .skill-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--white); border-radius: 6px; margin-bottom: 0.5rem; }
+        .mini-card { background: var(--white); padding: 1rem; border-radius: 6px; border: 1px solid var(--gray-200); margin-bottom: 1rem; }
+        .mini-card-title { font-weight: 600; margin-bottom: 0.5rem; color: var(--linkedin-blue); }
+        .application-status { padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; text-align: center; }
+        .status-submitted { background: #E3F2FD; color: #1976D2; }
+        .status-review { background: #FFF3E0; color: #F57C00; }
+        .status-interview { background: #E8F5E9; color: #388E3C; }
+        .status-offer { background: #C8E6C9; color: #2E7D32; }
+        .status-rejected { background: #FFEBEE; color: #C62828; }
+        .data-management { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+        .hidden-file-input { display: none; }
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .header h1 { font-size: 1.2rem; }
+            .nav-buttons { flex-direction: column; }
+            .nav-btn { width: 100%; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .score-circle { width: 100px; height: 100px; }
+            .score-value { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>🎯 LinkedIn Career Development & Job Search Planner</h1>
+            <div class="header-controls">
+                <select id="industrySelector" style="padding: 0.5rem; border-radius: 6px; border: none;" onchange="saveData()">
+                    <option value="">Select Industry</option>
+                    <option value="technology">Technology</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="finance">Finance</option>
+                    <option value="marketing">Marketing</option>
+                    <option value="education">Education</option>
+                    <option value="legal">Legal</option>
+                </select>
+                <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="nav-bar">
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showSection('dashboard')">📊 Dashboard</button>
+                <button class="nav-btn" onclick="showSection('profile')">👤 Profile</button>
+                <button class="nav-btn" onclick="showSection('skills')">🎓 Skills</button>
+                <button class="nav-btn" onclick="showSection('linkedin')">💼 LinkedIn</button>
+                <button class="nav-btn" onclick="showSection('applications')">📝 Applications</button>
+                <button class="nav-btn" onclick="showSection('networking')">🤝 Networking</button>
+                <button class="nav-btn" onclick="showSection('compensation')">💰 Compensation</button>
+                <button class="nav-btn" onclick="showSection('globalsouth')">🌍 Global South</button>
+                <button class="nav-btn" onclick="showSection('settings')">⚙️ Settings</button>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="section active">
+            <div class="section-header">
+                <h2>Career Dashboard</h2>
+                <p>Your comprehensive career development overview</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-title">LinkedIn Profile Score</div>
+                    <div class="score-circle" style="background: linear-gradient(135deg, #0A66C2, #378FE9);">
+                        <div class="score-value" id="dashScore">0</div>
+                        <div class="score-label">/ 100</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Applications This Week</div>
+                    <div class="stat-box" style="border: none; background: transparent;">
+                        <div class="stat-value" id="dashApps">0</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Network Size</div>
+                    <div class="stat-box" style="border: none; background: transparent;">
+                        <div class="stat-value" id="dashNetwork">0</div>
+                        <div class="stat-label">Contacts</div>
+                    </div>
+                </div>
+            </div>
+            <div class="alert alert-info">
+                <strong>💡 Welcome!</strong> All data saves automatically to your browser. Use Settings to export, import, or clear your data.
+            </div>
+        </div>
+
+        <!-- Profile -->
+        <div id="profile" class="section">
+            <div class="section-header">
+                <h2>Career Profile</h2>
+                <p>Build your professional identity</p>
+            </div>
+            <div class="card">
+                <div class="form-group">
+                    <label>Current Role</label>
+                    <input type="text" id="currentRole" placeholder="e.g., Senior Product Manager" onchange="saveData()">
+                </div>
+                <div class="form-group">
+                    <label>Experience Level</label>
+                    <select id="experienceLevel" onchange="saveData()">
+                        <option value="">Select Level</option>
+                        <option value="entry">Entry (0-2 years)</option>
+                        <option value="mid">Mid-Level (3-7 years)</option>
+                        <option value="senior">Senior (8-15 years)</option>
+                        <option value="executive">Executive (15+ years)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Target Salary Range ($)</label>
+                    <div style="display: flex; gap: 1rem;">
+                        <input type="number" id="salaryMin" placeholder="Min" style="flex: 1;" onchange="saveData()">
+                        <input type="number" id="salaryMax" placeholder="Max" style="flex: 1;" onchange="saveData()">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="saveProfile()">💾 Save Profile</button>
+            </div>
+        </div>
+
+        <!-- Skills -->
+        <div id="skills" class="section">
+            <div class="section-header">
+                <h2>Skills Assessment</h2>
+                <p>Track and develop your professional skills</p>
+            </div>
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-title">Add Technical Skill</div>
+                    <div class="form-group">
+                        <label>Skill Name</label>
+                        <input type="text" id="newSkill" placeholder="e.g., Python, Project Management">
+                    </div>
+                    <div class="form-group">
+                        <label>Proficiency</label>
+                        <select id="skillLevel">
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                            <option value="expert">Expert</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="addSkill()">➕ Add Skill</button>
+                </div>
+                <div class="card">
+                    <div class="card-title">Your Skills</div>
+                    <div id="skillsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LinkedIn -->
+        <div id="linkedin" class="section">
+            <div class="section-header">
+                <h2>LinkedIn Profile Optimizer</h2>
+                <p>Maximize your profile visibility</p>
+            </div>
+            <div class="card">
+                <div class="card-title">Profile Headline</div>
+                <div class="form-group">
+                    <label>Your LinkedIn Headline (220 characters max)</label>
+                    <input type="text" id="headline" maxlength="220" placeholder="e.g., Senior PM | SaaS | Helping Companies Scale" oninput="analyzeHeadline()">
+                    <div style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--gray-700);">
+                        <span id="headlineLen">0</span> / 220 characters
+                    </div>
+                </div>
+                <div id="headlineFeedback"></div>
+            </div>
+            <div class="card">
+                <div class="card-title">Profile Completeness</div>
+                <ul class="checklist">
+                    <li><input type="checkbox" onchange="calcCompleteness()"> Professional photo</li>
+                    <li><input type="checkbox" onchange="calcCompleteness()"> Headline optimized</li>
+                    <li><input type="checkbox" onchange="calcCompleteness()"> About section (1300+ chars)</li>
+                    <li><input type="checkbox" onchange="calcCompleteness()"> 3+ work experiences</li>
+                    <li><input type="checkbox" onchange="calcCompleteness()"> 50 skills listed</li>
+                    <li><input type="checkbox" onchange="calcCompleteness()"> 5+ recommendations</li>
+                    <li><input type="checkbox" onchange="calcCompleteness()"> Education completed</li>
+                    <li><input type="checkbox" onchange="calcCompleteness()"> Custom URL</li>
+                </ul>
+                <div style="margin-top: 1rem; text-align: center; font-size: 1.5rem; font-weight: bold; color: var(--linkedin-blue);">
+                    Completeness: <span id="completeness">0</span>%
+                </div>
+            </div>
+        </div>
+
+        <!-- Applications -->
+        <div id="applications" class="section">
+            <div class="section-header">
+                <h2>Application Tracker</h2>
+                <p>Manage all your job applications</p>
+            </div>
+            <div class="card">
+                <div class="card-title">Add Application</div>
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label>Company *</label>
+                        <input type="text" id="appCompany" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Position *</label>
+                        <input type="text" id="appPosition" required>
+                    </div>
+                </div>
+                <div class="grid grid-3">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="appDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="appStatus">
+                            <option value="submitted">Submitted</option>
+                            <option value="review">Under Review</option>
+                            <option value="interview">Interview</option>
+                            <option value="offer">Offer</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Salary Range</label>
+                        <input type="text" id="appSalary" placeholder="$100K-$130K">
+                    </div>
+                </div>
+                <button class="btn btn-success" onclick="addApplication()">📝 Add Application</button>
+            </div>
+            <div class="card">
+                <div class="card-title">Your Applications</div>
+                <div id="applicationsList"></div>
+            </div>
+            <div class="grid grid-4">
+                <div class="stat-box">
+                    <div class="stat-value" id="totalApps">0</div>
+                    <div class="stat-label">Total</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="activeApps">0</div>
+                    <div class="stat-label">Active</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="interviewApps">0</div>
+                    <div class="stat-label">Interviews</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="offerApps">0</div>
+                    <div class="stat-label">Offers</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Networking -->
+        <div id="networking" class="section">
+            <div class="section-header">
+                <h2>Professional Networking</h2>
+                <p>Build and nurture your network</p>
+            </div>
+            <div class="alert alert-info">
+                <strong>🎯 Tip:</strong> 80% of jobs are filled through networking. Aim for 3-5 meaningful conversations per week.
+            </div>
+            <div class="card">
+                <div class="card-title">Add Contact</div>
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label>Name *</label>
+                        <input type="text" id="contactName">
+                    </div>
+                    <div class="form-group">
+                        <label>Company & Role</label>
+                        <input type="text" id="contactRole" placeholder="e.g., Google - PM">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="contactNotes" placeholder="How they can help, last conversation, follow-up..."></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="addContact()">➕ Add Contact</button>
+            </div>
+            <div class="card">
+                <div class="card-title">Your Network</div>
+                <div id="contactsList"></div>
+            </div>
+        </div>
+
+        <!-- Compensation -->
+        <div id="compensation" class="section">
+            <div class="section-header">
+                <h2>Compensation Calculator</h2>
+                <p>Evaluate total compensation packages</p>
+            </div>
+            <div class="card">
+                <div class="card-title">Total Compensation Calculator</div>
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label>Base Salary ($)</label>
+                        <input type="number" id="baseSalary" min="0" value="0" oninput="calcComp()">
+                    </div>
+                    <div class="form-group">
+                        <label>Signing Bonus ($)</label>
+                        <input type="number" id="signingBonus" min="0" value="0" oninput="calcComp()">
+                    </div>
+                </div>
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label>Annual Bonus (% of base)</label>
+                        <input type="number" id="bonusPercent" min="0" max="100" value="0" oninput="calcComp()">
+                    </div>
+                    <div class="form-group">
+                        <label>Equity Value ($ total)</label>
+                        <input type="number" id="equity" min="0" value="0" oninput="calcComp()">
+                    </div>
+                </div>
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label>Vesting Period (years)</label>
+                        <input type="number" id="vesting" min="1" max="10" value="4" oninput="calcComp()">
+                    </div>
+                    <div class="form-group">
+                        <label>Benefits Value ($ annual)</label>
+                        <input type="number" id="benefits" min="0" value="0" oninput="calcComp()">
+                    </div>
+                </div>
+                <div style="margin-top: 2rem; padding: 2rem; background: linear-gradient(135deg, var(--linkedin-blue), var(--dark-blue)); border-radius: 8px; color: white; text-align: center;">
+                    <div style="font-size: 1rem; margin-bottom: 0.5rem;">TOTAL ANNUAL COMPENSATION</div>
+                    <div style="font-size: 3rem; font-weight: bold;" id="totalComp">$0</div>
+                    <div style="font-size: 0.9rem; margin-top: 1rem; opacity: 0.9;">Year 1 Total: $<span id="year1Total">0</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global South Transition -->
+        <div id="globalsouth" class="section">
+            <div class="section-header">
+                <h2>Global South Career Transition Framework</h2>
+                <p>Strategic planning for career opportunities in emerging markets</p>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>🌍 Global South Context:</strong> The Global South represents dynamic emerging markets across Africa, Asia, Latin America, and the Middle East. This framework helps you strategically plan career transitions leveraging growth opportunities in these regions.
+            </div>
+
+            <div class="card">
+                <div class="card-title">5-Year Vision: Where Do You See Yourself?</div>
+                <p style="color: var(--gray-700); margin-bottom: 1rem;">Articulate your strategic position in Global South markets within 5 years. Consider leadership roles, sector impact, and geographic presence.</p>
+                
+                <div class="form-group">
+                    <label>Target Geographic Market(s)</label>
+                    <select id="gs5yrRegion" multiple size="5" style="height: auto;" onchange="saveGlobalSouthData()">
+                        <option value="east-africa">East Africa (Kenya, Tanzania, Ethiopia, Rwanda)</option>
+                        <option value="west-africa">West Africa (Nigeria, Ghana, Senegal, Côte d'Ivoire)</option>
+                        <option value="north-africa">North Africa (Egypt, Morocco, Tunisia)</option>
+                        <option value="southern-africa">Southern Africa (South Africa, Botswana, Namibia)</option>
+                        <option value="southeast-asia">Southeast Asia (Indonesia, Vietnam, Philippines, Malaysia)</option>
+                        <option value="south-asia">South Asia (India, Bangladesh, Pakistan)</option>
+                        <option value="gulf">Gulf States (UAE, Saudi Arabia, Qatar, Bahrain)</option>
+                        <option value="latin-america">Latin America (Brazil, Mexico, Colombia, Chile)</option>
+                        <option value="caribbean">Caribbean (Jamaica, Trinidad, Barbados)</option>
+                        <option value="central-asia">Central Asia (Kazakhstan, Uzbekistan)</option>
+                    </select>
+                    <small style="color: var(--gray-700);">Hold Ctrl/Cmd to select multiple regions</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Target Sector/Industry</label>
+                    <select id="gs5yrSector" onchange="saveGlobalSouthData()">
+                        <option value="">Select Primary Sector</option>
+                        <option value="fintech">FinTech & Mobile Banking</option>
+                        <option value="agritech">AgriTech & Agricultural Development</option>
+                        <option value="healthtech">HealthTech & Medical Services</option>
+                        <option value="edtech">EdTech & Educational Services</option>
+                        <option value="renewable">Renewable Energy & Clean Tech</option>
+                        <option value="infrastructure">Infrastructure & Construction</option>
+                        <option value="telecom">Telecommunications & Connectivity</option>
+                        <option value="manufacturing">Manufacturing & Industrial</option>
+                        <option value="mining">Mining & Natural Resources</option>
+                        <option value="tourism">Tourism & Hospitality</option>
+                        <option value="retail">Retail & E-commerce</option>
+                        <option value="logistics">Logistics & Supply Chain</option>
+                        <option value="consulting">Consulting & Professional Services</option>
+                        <option value="government">Government & Public Sector</option>
+                        <option value="ngo">NGO & Development Sector</option>
+                        <option value="multilateral">Multilateral Organizations (World Bank, UN, AfDB)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Desired Role/Position in 5 Years</label>
+                    <input type="text" id="gs5yrRole" placeholder="e.g., Regional Director for East Africa, Country Manager - Nigeria, Chief Operating Officer" onchange="saveGlobalSouthData()">
+                </div>
+
+                <div class="form-group">
+                    <label>Strategic Vision Statement (5 Years)</label>
+                    <textarea id="gs5yrVision" placeholder="Describe your envisioned impact, leadership position, and contributions to the Global South markets..." onchange="saveGlobalSouthData()"></textarea>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">10-Year Horizon: Long-Term Impact Goals</div>
+                <p style="color: var(--gray-700); margin-bottom: 1rem;">Define your legacy and systemic impact in Global South development over the next decade.</p>
+
+                <div class="form-group">
+                    <label>10-Year Geographic Footprint</label>
+                    <select id="gs10yrRegion" multiple size="5" style="height: auto;" onchange="saveGlobalSouthData()">
+                        <option value="pan-african">Pan-African Leadership</option>
+                        <option value="mena">MENA Region (Middle East & North Africa)</option>
+                        <option value="asia-pacific">Asia-Pacific Hub</option>
+                        <option value="latin-america-wide">Latin America Regional</option>
+                        <option value="multi-regional">Multi-Regional (2+ continents)</option>
+                        <option value="global-south-wide">Global South-Wide Leadership</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Target Leadership Level</label>
+                    <select id="gs10yrLevel" onchange="saveGlobalSouthData()">
+                        <option value="">Select Level</option>
+                        <option value="c-suite">C-Suite Executive (CEO, COO, CFO)</option>
+                        <option value="regional-vp">Regional Vice President</option>
+                        <option value="country-head">Country Head/Managing Director</option>
+                        <option value="board-member">Board Member/Advisory Roles</option>
+                        <option value="entrepreneur">Entrepreneur/Founder (Scale-up stage)</option>
+                        <option value="policy-maker">Policy Maker/Government Official</option>
+                        <option value="multilateral-exec">Multilateral Organization Executive</option>
+                        <option value="investor">Impact Investor/VC Partner</option>
+                        <option value="thought-leader">Thought Leader/Academic</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Legacy & Impact Statement (10 Years)</label>
+                    <textarea id="gs10yrLegacy" placeholder="What systemic change will you drive? What will be your lasting contribution to Global South development?" onchange="saveGlobalSouthData()"></textarea>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🔍 Strategic Diagnostic Probes</div>
+                <p style="color: var(--gray-700); margin-bottom: 1.5rem;">Answer these critical questions to assess your readiness and develop your transition strategy.</p>
+
+                <div class="mini-card">
+                    <div class="mini-card-title">1. Market Understanding & Cultural Intelligence</div>
+                    <div class="form-group">
+                        <label>How deep is your understanding of your target Global South markets?</label>
+                        <textarea id="probe_market" placeholder="Consider: cultural norms, business practices, regulatory environment, economic dynamics, political stability..." onchange="saveGlobalSouthData()"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>What languages are critical for your target markets, and what is your proficiency?</label>
+                        <textarea id="probe_language" placeholder="List languages needed (e.g., Arabic, Swahili, French, Portuguese, Hindi, Mandarin) and your current/target proficiency level..." onchange="saveGlobalSouthData()"></textarea>
+                    </div>
+                </div>
+
+                <div class="mini-card">
+                    <div class="mini-card-title">2. Network & Relationships</div>
+                    <div class="form-group">
+                        <label>Who are your key contacts and allies in your target Global South markets?</label>
+                        <textarea id="probe_network" placeholder="List individuals, organizations, and institutions. Assess strength of relationships and gaps..." onchange="saveGlobalSouthData()"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>What professional associations, chambers of commerce, or networks should you join?</label>
+                        <textarea id="probe_associations" placeholder="Identify relevant bodies: African Business Roundtable, Asia Society, regional trade groups, etc..." onchange="saveGlobalSouthData()"></textarea>
+                    </div>
+                </div>
+
+                <div class="mini-card">
+                    <div class="mini-card-title">3. Sector-Specific Expertise</div>
+                    <div class="form-group">
+                        <label>What unique value do you bring that addresses Global South development challenges?</label>
+                        <textarea id="probe_value" placeholder="Consider: scalable solutions, capital efficiency, local adaptation, technology transfer, capacity building..." onchange="saveGlobalSouthData()"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Which Global South success stories in your sector inspire your approach?</label>
+                        <textarea id="probe_models" placeholder="Examples: M-Pesa (Kenya fintech), Jumia (African e-commerce), Grab (SE Asia mobility), Mercado Libre (LatAm e-commerce)..." onchange="saveGlobalSouthData()"></textarea>
+                    </div>
+                </div>
+
+                <div class="mini-card">
+                    <div class="mini-card-title">4. Resource & Capital Access</div>
+                    <div class="form-group">
+                        <label>What financial resources do you need, and what are your potential funding sources?</label>
+                        <textarea id="probe_capital" placeholder="Consider: personal savings, DFIs (IFC, AfDB), impact investors, family offices, diaspora capital, local banks..." onchange="saveGlobalSouthData()"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>How will you navigate foreign exchange risks and capital controls?</label>
+                        <textarea id="probe_forex" placeholder="Strategy for managing currency volatility, repatriation restrictions, hedging approaches..." onchange="saveGlobalSouthData()"></textarea>
+                    </div>
+                </div>
+
+                <div class="mini-card">
+                    <div class="mini-card-title">5. Regulatory & Operating Environment</div>
+                    <div class="form-group">
+                        <label>What are the key regulatory hurdles and how will you navigate them?</label>
+                        <textarea id="probe_regulatory" placeholder="Licensing requirements, local content rules, labor laws, tax considerations, corruption risks..." onchange="saveGlobalSouthData()"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Do you need local partnerships? If so, what is your partnership strategy?</label>
+                        <textarea id="probe_partnerships" placeholder="Joint ventures, local sponsors, government partnerships, community engagement..." onchange="saveGlobalSouthData()"></textarea>
+                    </div>
+                </div>
+
+                <div class="mini-card">
+                    <div class="mini-card-title">6. Risk Assessment & Mitigation</div>
+                    <div class="form-group">
+                        <label>What are the primary risks (political, economic, security, health) and your mitigation strategies?</label>
+                        <textarea id="probe_risks" placeholder="Political instability, economic volatility, security concerns, health infrastructure, climate risks..." onchange="saveGlobalSouthData()"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>What is your personal risk tolerance and family considerations for relocation?</label>
+                        <textarea id="probe_personal" placeholder="Family education, healthcare access, housing, security, quality of life, exit strategy..." onchange="saveGlobalSouthData()"></textarea>
+                    </div>
+                </div>
+
+                <div class="mini-card">
+                    <div class="mini-card-title">7. Timeline & Milestones</div>
+                    <div class="form-group">
+                        <label>What are your key transition milestones over the next 2-3 years?</label>
+                        <textarea id="probe_milestones" placeholder="Year 1: Language learning, networking, market research; Year 2: Exploratory visits, pilot projects; Year 3: Full transition..." onchange="saveGlobalSouthData()"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>What credentials, certifications, or experiences do you need to acquire?</label>
+                        <textarea id="probe_credentials" placeholder="Advanced degrees, professional certifications, in-market internships, board positions..." onchange="saveGlobalSouthData()"></textarea>
+                    </div>
+                </div>
+
+                <div class="mini-card">
+                    <div class="mini-card-title">8. Impact Measurement</div>
+                    <div class="form-group">
+                        <label>How will you measure your success and impact in Global South markets?</label>
+                        <textarea id="probe_metrics" placeholder="Jobs created, revenue generated, lives impacted, policy influence, SDG alignment, capacity built..." onchange="saveGlobalSouthData()"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📊 Readiness Assessment</div>
+                <p style="color: var(--gray-700); margin-bottom: 1rem;">Rate your current readiness across key dimensions (1-10 scale)</p>
+                
+                <div class="grid grid-2">
+                    <div>
+                        <div class="form-group">
+                            <label>Market Knowledge: <span id="val_market">5</span>/10</label>
+                            <input type="range" id="ready_market" min="1" max="10" value="5" oninput="updateReadiness('market')" onchange="saveGlobalSouthData()" style="width: 100%;">
+                        </div>
+                        <div class="form-group">
+                            <label>Professional Network: <span id="val_network">5</span>/10</label>
+                            <input type="range" id="ready_network" min="1" max="10" value="5" oninput="updateReadiness('network')" onchange="saveGlobalSouthData()" style="width: 100%;">
+                        </div>
+                        <div class="form-group">
+                            <label>Cultural Intelligence: <span id="val_cultural">5</span>/10</label>
+                            <input type="range" id="ready_cultural" min="1" max="10" value="5" oninput="updateReadiness('cultural')" onchange="saveGlobalSouthData()" style="width: 100%;">
+                        </div>
+                        <div class="form-group">
+                            <label>Language Proficiency: <span id="val_language">5</span>/10</label>
+                            <input type="range" id="ready_language" min="1" max="10" value="5" oninput="updateReadiness('language')" onchange="saveGlobalSouthData()" style="width: 100%;">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="form-group">
+                            <label>Financial Resources: <span id="val_financial">5</span>/10</label>
+                            <input type="range" id="ready_financial" min="1" max="10" value="5" oninput="updateReadiness('financial')" onchange="saveGlobalSouthData()" style="width: 100%;">
+                        </div>
+                        <div class="form-group">
+                            <label>Sector Expertise: <span id="val_sector">5</span>/10</label>
+                            <input type="range" id="ready_sector" min="1" max="10" value="5" oninput="updateReadiness('sector')" onchange="saveGlobalSouthData()" style="width: 100%;">
+                        </div>
+                        <div class="form-group">
+                            <label>Regulatory Understanding: <span id="val_regulatory">5</span>/10</label>
+                            <input type="range" id="ready_regulatory" min="1" max="10" value="5" oninput="updateReadiness('regulatory')" onchange="saveGlobalSouthData()" style="width: 100%;">
+                        </div>
+                        <div class="form-group">
+                            <label>Risk Tolerance: <span id="val_risk">5</span>/10</label>
+                            <input type="range" id="ready_risk" min="1" max="10" value="5" oninput="updateReadiness('risk')" onchange="saveGlobalSouthData()" style="width: 100%;">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 2rem; background: linear-gradient(135deg, var(--linkedin-blue), var(--dark-blue)); border-radius: 8px; color: white; text-align: center;">
+                    <div style="font-size: 1rem; margin-bottom: 0.5rem;">OVERALL READINESS SCORE</div>
+                    <div style="font-size: 3rem; font-weight: bold;" id="overallReadiness">50</div>
+                    <div style="font-size: 0.9rem; margin-top: 1rem; opacity: 0.9;" id="readinessLevel">Moderate - Continue Building Capacity</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🎯 Action Plan Generator</div>
+                <button class="btn btn-success" onclick="generateActionPlan()">📋 Generate Personalized Action Plan</button>
+                <div id="actionPlanOutput" style="margin-top: 1.5rem;"></div>
+            </div>
+
+            <div class="alert alert-success">
+                <strong>💡 Resources:</strong> Key organizations for Global South transitions: African Development Bank (AfDB), Asian Development Bank (ADB), IFC, World Economic Forum, Tony Elumelu Foundation, Alibaba Business School, BRICS Business Council
+            </div>
+        </div>
+
+        <!-- Settings -->
+        <div id="settings" class="section">
+            <div class="section-header">
+                <h2>Data Management & Settings</h2>
+                <p>Export, import, or clear your data</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Export Data</div>
+                <p style="color: var(--gray-700); margin-bottom: 1rem;">Download all your career planner data as a JSON file. You can import this file later to restore your data.</p>
+                <button class="btn btn-success" onclick="exportData()">📥 Export Data (JSON)</button>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Import Data</div>
+                <p style="color: var(--gray-700); margin-bottom: 1rem;">Upload a previously exported JSON file to restore your data. This will replace your current data.</p>
+                <div class="alert alert-warning">
+                    <strong>⚠️ Warning:</strong> Importing will overwrite all current data. Export your current data first if you want to keep it.
+                </div>
+                <input type="file" id="importFile" class="hidden-file-input" accept=".json" onchange="importData(event)">
+                <button class="btn btn-primary" onclick="document.getElementById('importFile').click()">📤 Import Data (JSON)</button>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Clear All Data</div>
+                <p style="color: var(--gray-700); margin-bottom: 1rem;">Permanently delete all data from your browser. This cannot be undone.</p>
+                <div class="alert alert-danger">
+                    <strong>🚨 Danger Zone:</strong> This will permanently delete all your profile data, skills, applications, contacts, and settings. Make sure to export your data first if you want to keep it!
+                </div>
+                <button class="btn btn-danger" onclick="clearAllData()">🗑️ Clear All Data</button>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Data Preview</div>
+                <p style="color: var(--gray-700); margin-bottom: 1rem;">Current data stored in your browser:</p>
+                <div style="background: var(--gray-200); padding: 1rem; border-radius: 6px; max-height: 400px; overflow-y: auto; font-family: monospace; font-size: 0.85rem;">
+                    <pre id="dataPreview" style="margin: 0; white-space: pre-wrap; word-wrap: break-word;"></pre>
+                </div>
+                <button class="btn btn-secondary btn-small" style="margin-top: 0.5rem;" onclick="updateDataPreview()">🔄 Refresh Preview</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="export-btn" onclick="exportData()" title="Export All Data">💾</button>
+
+    <script>
+        let data = {
+            profile: {},
+            skills: [],
+            applications: [],
+            contacts: [],
+            linkedin: {},
+            settings: {},
+            globalSouth: {
+                vision5yr: {},
+                vision10yr: {},
+                probes: {},
+                readiness: {}
+            }
+        };
+
+        function loadData() {
+            const saved = localStorage.getItem('careerPlannerData');
+            if (saved) {
+                data = JSON.parse(saved);
+                populateFields();
+                renderSkills();
+                renderApplications();
+                renderContacts();
+                updateDashboard();
+                updateDataPreview();
+            }
+        }
+
+        function saveData() {
+            data.profile.currentRole = document.getElementById('currentRole')?.value || '';
+            data.profile.experienceLevel = document.getElementById('experienceLevel')?.value || '';
+            data.profile.salaryMin = document.getElementById('salaryMin')?.value || '';
+            data.profile.salaryMax = document.getElementById('salaryMax')?.value || '';
+            data.linkedin.headline = document.getElementById('headline')?.value || '';
+            data.settings.industry = document.getElementById('industrySelector')?.value || '';
+            localStorage.setItem('careerPlannerData', JSON.stringify(data));
+            updateDataPreview();
+        }
+
+        function populateFields() {
+            if (data.profile) {
+                document.getElementById('currentRole').value = data.profile.currentRole || '';
+                document.getElementById('experienceLevel').value = data.profile.experienceLevel || '';
+                document.getElementById('salaryMin').value = data.profile.salaryMin || '';
+                document.getElementById('salaryMax').value = data.profile.salaryMax || '';
+            }
+            if (data.linkedin) {
+                document.getElementById('headline').value = data.linkedin.headline || '';
+                analyzeHeadline();
+            }
+            if (data.settings) {
+                document.getElementById('industrySelector').value = data.settings.industry || '';
+            }
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            event.target.classList.add('active');
+            if (id === 'settings') updateDataPreview();
+        }
+
+        function saveProfile() {
+            saveData();
+            alert('✅ Profile saved!');
+        }
+
+        // Skills
+        function addSkill() {
+            const name = document.getElementById('newSkill').value.trim();
+            const level = document.getElementById('skillLevel').value;
+            if (!name) { alert('Enter skill name'); return; }
+            data.skills.push({ id: Date.now(), name, level });
+            document.getElementById('newSkill').value = '';
+            saveData();
+            renderSkills();
+        }
+
+        function renderSkills() {
+            const list = document.getElementById('skillsList');
+            if (!data.skills || data.skills.length === 0) {
+                list.innerHTML = '<p style="color: var(--gray-700); padding: 1rem; text-align: center;">No skills added yet.</p>';
+                return;
+            }
+            list.innerHTML = data.skills.map(s => `
+                <div class="skill-item">
+                    <div><strong>${s.name}</strong><br><small style="color: var(--gray-700);">${s.level}</small></div>
+                    <button class="btn btn-secondary btn-small" onclick="deleteSkill(${s.id})">🗑️</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteSkill(id) {
+            if (confirm('Delete skill?')) {
+                data.skills = data.skills.filter(s => s.id !== id);
+                saveData();
+                renderSkills();
+            }
+        }
+
+        // LinkedIn
+        function analyzeHeadline() {
+            const h = document.getElementById('headline').value;
+            document.getElementById('headlineLen').textContent = h.length;
+            let score = 0, feedback = [];
+            
+            if (h.length >= 50) score += 25;
+            if (h.length >= 80 && h.length <= 120) score += 25;
+            if (/\|/.test(h)) { score += 15; feedback.push('✅ Good use of separators'); }
+            else feedback.push('💡 Add "|" separators');
+            
+            const roles = ['manager', 'director', 'engineer', 'leader', 'expert'];
+            if (roles.some(r => h.toLowerCase().includes(r))) { score += 15; feedback.push('✅ Contains role'); }
+            else feedback.push('💡 Add your role');
+            
+            const value = ['helping', 'driving', 'leading', 'building'];
+            if (value.some(v => h.toLowerCase().includes(v))) { score += 20; feedback.push('✅ Value proposition'); }
+            else feedback.push('💡 Add value statement');
+            
+            if (score >= 80) feedback.unshift('🎉 Excellent!');
+            else if (score >= 60) feedback.unshift('👍 Good!');
+            else feedback.unshift('📝 Needs work');
+            
+            document.getElementById('headlineFeedback').innerHTML = 
+                '<div style="margin-top: 1rem; padding: 1rem; background: var(--gray-100); border-radius: 6px;">' +
+                '<div style="font-weight: bold; margin-bottom: 0.5rem;">Score: ' + Math.min(100, score) + '/100</div>' +
+                feedback.map(f => '<div style="margin: 0.25rem 0;">' + f + '</div>').join('') +
+                '</div>';
+            
+            saveData();
+            updateDashboard();
+        }
+
+        function calcCompleteness() {
+            const checks = document.querySelectorAll('#linkedin input[type="checkbox"]');
+            const checked = Array.from(checks).filter(c => c.checked).length;
+            const percent = Math.round((checked / checks.length) * 100);
+            document.getElementById('completeness').textContent = percent;
+            document.getElementById('dashScore').textContent = percent;
+            saveData();
+        }
+
+        // Applications
+        function addApplication() {
+            const company = document.getElementById('appCompany').value.trim();
+            const position = document.getElementById('appPosition').value.trim();
+            if (!company || !position) { alert('Enter company and position'); return; }
+            
+            data.applications.push({
+                id: Date.now(),
+                company,
+                position,
+                date: document.getElementById('appDate').value || new Date().toISOString().split('T')[0],
+                status: document.getElementById('appStatus').value,
+                salary: document.getElementById('appSalary').value
+            });
+            
+            document.getElementById('appCompany').value = '';
+            document.getElementById('appPosition').value = '';
+            document.getElementById('appSalary').value = '';
+            
+            saveData();
+            renderApplications();
+            updateDashboard();
+            alert('✅ Application added!');
+        }
+
+        function renderApplications() {
+            const list = document.getElementById('applicationsList');
+            if (!data.applications || data.applications.length === 0) {
+                list.innerHTML = '<p style="color: var(--gray-700); padding: 1rem; text-align: center;">No applications yet.</p>';
+                updateAppStats();
+                return;
+            }
+            
+            const apps = data.applications.sort((a, b) => new Date(b.date) - new Date(a.date));
+            list.innerHTML = apps.map(a => `
+                <div class="mini-card">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                        <div>
+                            <div style="font-weight: 600; font-size: 1.1rem; color: var(--linkedin-blue);">${a.position}</div>
+                            <div style="color: var(--gray-700);">${a.company}</div>
+                        </div>
+                        <div class="application-status status-${a.status}">${a.status.toUpperCase()}</div>
+                    </div>
+                    <div style="font-size: 0.9rem; color: var(--gray-700);">
+                        ${a.date}${a.salary ? ' • ' + a.salary : ''}
+                    </div>
+                    <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem;">
+                        <button class="btn btn-secondary btn-small" onclick="deleteApp(${a.id})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            updateAppStats();
+        }
+
+        function updateAppStats() {
+            const apps = data.applications || [];
+            document.getElementById('totalApps').textContent = apps.length;
+            document.getElementById('activeApps').textContent = apps.filter(a => ['submitted', 'review'].includes(a.status)).length;
+            document.getElementById('interviewApps').textContent = apps.filter(a => a.status === 'interview').length;
+            document.getElementById('offerApps').textContent = apps.filter(a => a.status === 'offer').length;
+        }
+
+        function deleteApp(id) {
+            if (confirm('Delete application?')) {
+                data.applications = data.applications.filter(a => a.id !== id);
+                saveData();
+                renderApplications();
+                updateDashboard();
+            }
+        }
+
+        // Networking
+        function addContact() {
+            const name = document.getElementById('contactName').value.trim();
+            if (!name) { alert('Enter contact name'); return; }
+            
+            data.contacts.push({
+                id: Date.now(),
+                name,
+                role: document.getElementById('contactRole').value,
+                notes: document.getElementById('contactNotes').value
+            });
+            
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactRole').value = '';
+            document.getElementById('contactNotes').value = '';
+            
+            saveData();
+            renderContacts();
+            updateDashboard();
+            alert('✅ Contact added!');
+        }
+
+        function renderContacts() {
+            const list = document.getElementById('contactsList');
+            if (!data.contacts || data.contacts.length === 0) {
+                list.innerHTML = '<p style="color: var(--gray-700); padding: 1rem; text-align: center;">No contacts yet.</p>';
+                return;
+            }
+            
+            list.innerHTML = data.contacts.map(c => `
+                <div class="mini-card">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <div style="font-weight: 600; font-size: 1.1rem;">${c.name}</div>
+                            ${c.role ? '<div style="color: var(--gray-700); margin-top: 0.25rem;">' + c.role + '</div>' : ''}
+                            ${c.notes ? '<div style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--gray-700);">' + c.notes + '</div>' : ''}
+                        </div>
+                        <button class="btn btn-secondary btn-small" onclick="deleteContact(${c.id})">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteContact(id) {
+            if (confirm('Delete contact?')) {
+                data.contacts = data.contacts.filter(c => c.id !== id);
+                saveData();
+                renderContacts();
+                updateDashboard();
+            }
+        }
+
+        // Compensation
+        function calcComp() {
+            const base = parseFloat(document.getElementById('baseSalary').value) || 0;
+            const signing = parseFloat(document.getElementById('signingBonus').value) || 0;
+            const bonusP = parseFloat(document.getElementById('bonusPercent').value) || 0;
+            const equity = parseFloat(document.getElementById('equity').value) || 0;
+            const vesting = parseFloat(document.getElementById('vesting').value) || 4;
+            const benefits = parseFloat(document.getElementById('benefits').value) || 0;
+            
+            const bonusAmt = base * (bonusP / 100);
+            const equityAnnual = equity / vesting;
+            const totalAnnual = base + bonusAmt + equityAnnual + benefits;
+            const year1 = totalAnnual + signing;
+            
+            document.getElementById('totalComp').textContent = '$' + totalAnnual.toLocaleString();
+            document.getElementById('year1Total').textContent = year1.toLocaleString();
+        }
+
+        // Dashboard
+        function updateDashboard() {
+            const thisWeek = new Date();
+            thisWeek.setDate(thisWeek.getDate() - 7);
+            const weekApps = (data.applications || []).filter(a => new Date(a.date) >= thisWeek).length;
+            document.getElementById('dashApps').textContent = weekApps;
+            document.getElementById('dashNetwork').textContent = (data.contacts || []).length;
+        }
+
+        // Global South Functions
+        function saveGlobalSouthData() {
+            if (!data.globalSouth) data.globalSouth = { vision5yr: {}, vision10yr: {}, probes: {}, readiness: {} };
+            
+            // 5-Year Vision
+            const region5 = document.getElementById('gs5yrRegion');
+            if (region5) {
+                data.globalSouth.vision5yr = {
+                    regions: Array.from(region5.selectedOptions).map(o => o.value),
+                    sector: document.getElementById('gs5yrSector')?.value || '',
+                    role: document.getElementById('gs5yrRole')?.value || '',
+                    vision: document.getElementById('gs5yrVision')?.value || ''
+                };
+            }
+
+            // 10-Year Vision
+            const region10 = document.getElementById('gs10yrRegion');
+            if (region10) {
+                data.globalSouth.vision10yr = {
+                    regions: Array.from(region10.selectedOptions).map(o => o.value),
+                    level: document.getElementById('gs10yrLevel')?.value || '',
+                    legacy: document.getElementById('gs10yrLegacy')?.value || ''
+                };
+            }
+
+            // Probes
+            data.globalSouth.probes = {
+                market: document.getElementById('probe_market')?.value || '',
+                language: document.getElementById('probe_language')?.value || '',
+                network: document.getElementById('probe_network')?.value || '',
+                associations: document.getElementById('probe_associations')?.value || '',
+                value: document.getElementById('probe_value')?.value || '',
+                models: document.getElementById('probe_models')?.value || '',
+                capital: document.getElementById('probe_capital')?.value || '',
+                forex: document.getElementById('probe_forex')?.value || '',
+                regulatory: document.getElementById('probe_regulatory')?.value || '',
+                partnerships: document.getElementById('probe_partnerships')?.value || '',
+                risks: document.getElementById('probe_risks')?.value || '',
+                personal: document.getElementById('probe_personal')?.value || '',
+                milestones: document.getElementById('probe_milestones')?.value || '',
+                credentials: document.getElementById('probe_credentials')?.value || '',
+                metrics: document.getElementById('probe_metrics')?.value || ''
+            };
+
+            // Readiness
+            data.globalSouth.readiness = {
+                market: parseInt(document.getElementById('ready_market')?.value) || 5,
+                network: parseInt(document.getElementById('ready_network')?.value) || 5,
+                cultural: parseInt(document.getElementById('ready_cultural')?.value) || 5,
+                language: parseInt(document.getElementById('ready_language')?.value) || 5,
+                financial: parseInt(document.getElementById('ready_financial')?.value) || 5,
+                sector: parseInt(document.getElementById('ready_sector')?.value) || 5,
+                regulatory: parseInt(document.getElementById('ready_regulatory')?.value) || 5,
+                risk: parseInt(document.getElementById('ready_risk')?.value) || 5
+            };
+
+            saveData();
+        }
+
+        function loadGlobalSouthData() {
+            if (!data.globalSouth) return;
+
+            // 5-Year Vision
+            if (data.globalSouth.vision5yr) {
+                const region5 = document.getElementById('gs5yrRegion');
+                if (region5 && data.globalSouth.vision5yr.regions) {
+                    Array.from(region5.options).forEach(opt => {
+                        opt.selected = data.globalSouth.vision5yr.regions.includes(opt.value);
+                    });
+                }
+                if (document.getElementById('gs5yrSector')) document.getElementById('gs5yrSector').value = data.globalSouth.vision5yr.sector || '';
+                if (document.getElementById('gs5yrRole')) document.getElementById('gs5yrRole').value = data.globalSouth.vision5yr.role || '';
+                if (document.getElementById('gs5yrVision')) document.getElementById('gs5yrVision').value = data.globalSouth.vision5yr.vision || '';
+            }
+
+            // 10-Year Vision
+            if (data.globalSouth.vision10yr) {
+                const region10 = document.getElementById('gs10yrRegion');
+                if (region10 && data.globalSouth.vision10yr.regions) {
+                    Array.from(region10.options).forEach(opt => {
+                        opt.selected = data.globalSouth.vision10yr.regions.includes(opt.value);
+                    });
+                }
+                if (document.getElementById('gs10yrLevel')) document.getElementById('gs10yrLevel').value = data.globalSouth.vision10yr.level || '';
+                if (document.getElementById('gs10yrLegacy')) document.getElementById('gs10yrLegacy').value = data.globalSouth.vision10yr.legacy || '';
+            }
+
+            // Probes
+            if (data.globalSouth.probes) {
+                const probeFields = ['market', 'language', 'network', 'associations', 'value', 'models', 
+                                    'capital', 'forex', 'regulatory', 'partnerships', 'risks', 'personal', 
+                                    'milestones', 'credentials', 'metrics'];
+                probeFields.forEach(field => {
+                    const el = document.getElementById('probe_' + field);
+                    if (el) el.value = data.globalSouth.probes[field] || '';
+                });
+            }
+
+            // Readiness
+            if (data.globalSouth.readiness) {
+                const readyFields = ['market', 'network', 'cultural', 'language', 'financial', 'sector', 'regulatory', 'risk'];
+                readyFields.forEach(field => {
+                    const el = document.getElementById('ready_' + field);
+                    if (el) {
+                        el.value = data.globalSouth.readiness[field] || 5;
+                        updateReadiness(field);
+                    }
+                });
+                calculateOverallReadiness();
+            }
+        }
+
+        function updateReadiness(field) {
+            const val = document.getElementById('ready_' + field).value;
+            document.getElementById('val_' + field).textContent = val;
+            calculateOverallReadiness();
+            saveGlobalSouthData();
+        }
+
+        function calculateOverallReadiness() {
+            const fields = ['market', 'network', 'cultural', 'language', 'financial', 'sector', 'regulatory', 'risk'];
+            let total = 0;
+            fields.forEach(field => {
+                const el = document.getElementById('ready_' + field);
+                if (el) total += parseInt(el.value);
+            });
+            const avg = Math.round((total / fields.length) * 10);
+            document.getElementById('overallReadiness').textContent = avg;
+            
+            let level = '';
+            if (avg >= 80) level = 'Excellent - Ready to Launch';
+            else if (avg >= 70) level = 'Strong - Final Preparations Needed';
+            else if (avg >= 60) level = 'Good - Build More Experience';
+            else if (avg >= 50) level = 'Moderate - Continue Building Capacity';
+            else if (avg >= 40) level = 'Developing - Focus on Fundamentals';
+            else level = 'Early Stage - Long-Term Development Needed';
+            
+            document.getElementById('readinessLevel').textContent = level;
+        }
+
+        function generateActionPlan() {
+            const output = document.getElementById('actionPlanOutput');
+            const readiness = data.globalSouth.readiness || {};
+            const vision5 = data.globalSouth.vision5yr || {};
+            
+            let plan = '<div class="alert alert-success"><strong>📋 Your Personalized Global South Transition Action Plan</strong></div>';
+            
+            plan += '<div class="mini-card"><div class="mini-card-title">🎯 Priority Actions (Next 6 Months)</div><ul style="margin-left: 1.5rem;">';
+            
+            if (readiness.market < 7) {
+                plan += '<li><strong>Market Research:</strong> Conduct deep-dive research on target markets. Read local news daily, follow key thought leaders.</li>';
+            }
+            if (readiness.language < 7) {
+                plan += '<li><strong>Language Learning:</strong> Enroll in intensive language courses. Aim for conversational proficiency within 12 months.</li>';
+            }
+            if (readiness.network < 7) {
+                plan += '<li><strong>Network Building:</strong> Attend 2-3 Global South conferences. Schedule 10 informational interviews.</li>';
+            }
+            if (readiness.cultural < 7) {
+                plan += '<li><strong>Cultural Intelligence:</strong> Take cross-cultural training. Consider a study tour or short-term assignment.</li>';
+            }
+            if (readiness.sector < 7) {
+                plan += '<li><strong>Sector Expertise:</strong> Develop case studies of successful companies in Global South.</li>';
+            }
+            if (readiness.financial < 7) {
+                plan += '<li><strong>Financial Planning:</strong> Build 12-18 months emergency fund. Research DFIs and impact investors.</li>';
+            }
+            if (readiness.regulatory < 7) {
+                plan += '<li><strong>Regulatory Knowledge:</strong> Consult with lawyers. Understand visa, business registration, tax implications.</li>';
+            }
+            
+            plan += '</ul></div>';
+            
+            plan += '<div class="mini-card"><div class="mini-card-title">📅 12-Month Roadmap</div>';
+            plan += '<p><strong>Months 1-3: Foundation</strong></p><ul style="margin-left: 1.5rem;">';
+            plan += '<li>Complete market research</li><li>Begin language learning (30 min daily)</li><li>Join 3-5 professional associations</li></ul>';
+            plan += '<p style="margin-top: 1rem;"><strong>Months 4-6: Building</strong></p><ul style="margin-left: 1.5rem;">';
+            plan += '<li>Attend first Global South conference</li><li>2-week exploratory visit</li><li>Establish 10-15 key relationships</li></ul>';
+            plan += '<p style="margin-top: 1rem;"><strong>Months 7-9: Positioning</strong></p><ul style="margin-left: 1.5rem;">';
+            plan += '<li>Identify 3-5 target organizations</li><li>Develop business case</li><li>Secure advisory role or project</li></ul>';
+            plan += '<p style="margin-top: 1rem;"><strong>Months 10-12: Transition</strong></p><ul style="margin-left: 1.5rem;">';
+            plan += '<li>Finalize opportunity</li><li>Complete visa applications</li><li>Begin phased relocation</li></ul></div>';
+            
+            output.innerHTML = plan;
+        }
+
+        // Data Management
+        function exportData() {
+            const str = JSON.stringify(data, null, 2);
+            const blob = new Blob([str], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'linkedin-career-planner-' + new Date().toISOString().split('T')[0] + '.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            alert('✅ Data exported successfully!');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!confirm('⚠️ Warning: This will replace ALL current data. Continue?')) {
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    data = imported;
+                    localStorage.setItem('careerPlannerData', JSON.stringify(data));
+                    populateFields();
+                    renderSkills();
+                    renderApplications();
+                    renderContacts();
+                    updateDashboard();
+                    updateDataPreview();
+                    alert('✅ Data imported successfully!');
+                } catch (error) {
+                    alert('❌ Error importing data. Please check the file format.');
+                    console.error('Import error:', error);
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function clearAllData() {
+            const confirmText = 'DELETE ALL DATA';
+            const userInput = prompt(
+                '🚨 WARNING: This will permanently delete ALL your data!\n\n' +
+                'This includes:\n' +
+                '• Profile information\n' +
+                '• All skills\n' +
+                '• All applications\n' +
+                '• All contacts\n' +
+                '• LinkedIn data\n' +
+                '• Settings\n\n' +
+                `Type "${confirmText}" to confirm deletion:`
+            );
+
+            if (userInput === confirmText) {
+                localStorage.removeItem('careerPlannerData');
+                data = {
+                    profile: {},
+                    skills: [],
+                    applications: [],
+                    contacts: [],
+                    linkedin: {},
+                    settings: {}
+                };
+                populateFields();
+                renderSkills();
+                renderApplications();
+                renderContacts();
+                updateDashboard();
+                updateDataPreview();
+                alert('✅ All data has been cleared.');
+            } else if (userInput !== null) {
+                alert('❌ Deletion cancelled. Text did not match.');
+            }
+        }
+
+        function updateDataPreview() {
+            const preview = document.getElementById('dataPreview');
+            if (preview) {
+                preview.textContent = JSON.stringify(data, null, 2);
+            }
+        }
+
+        // Initialize
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+        window.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            loadGlobalSouthData();
+            updateDataPreview();
+        });
+    </script>
+</body>
+</html>
